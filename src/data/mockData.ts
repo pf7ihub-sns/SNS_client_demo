@@ -8,6 +8,8 @@ import claimValidationBanner from '../assets/claim-validation-banner.png';
 import claimRoutingBanner from '../assets/routing-banner.png';
 import customerSupportBanner from '../assets/chat-support-banner.png';
 import retailReturnBanner from '../assets/Retail E-commerce return, refund & reverse logistic chatbot.png';
+import finopsBanner from '../assets/finops-banner.jpg';
+import finopsWorkflow from '../assets/finops-WF.jpg';
 
 export const domains: Domain[] = [
   {
@@ -56,7 +58,7 @@ export const domains: Domain[] = [
     description: 'Solutions for financial operations, risk, and reporting.',
     iconName: 'Landmark',
     featured: true,
-    products: ['finance-01', 'finance-02'],
+    products: ['finance-01', 'finance-02', 'finance-03'],
   },
   {
     id: 'insurance',
@@ -417,6 +419,47 @@ export const products: Product[] = [
     ],
     workflowImageUrl: cfoWorkflow,
     demoUrl: 'https://drive.google.com/file/d/1znPAX9NTqAs9NN-oaMVSd0Sjk4VJVwOZ/preview',
+  },
+  {
+    id: 'finance-03',
+    name: 'Cloud Financial Intelligence (FinOps)',
+    slug: 'cloud-financial-intelligence-finops',
+    domainId: 'finance',
+    category: 'Cloud FinOps',
+    shortDescription: 'AI-driven visibility into multi-cloud, LLM gateway, and API spend that removes idle waste, detects cost anomalies within minutes, and enforces team cost accountability.',
+    useCase: 'AI-driven Cloud Financial Intelligence (FinOps) platform providing real-time multi-cloud visibility, autonomous cost optimisation, 7-day rolling anomaly guardrails, and automated executive reporting.',
+    descriptionPoints: [
+      'Ingests multi-cloud, LLM gateway (OpenRouter, Gemini), and third-party API (DataForSEO, HarvestAPI) telemetry via a 1-click read-only connector.',
+      'Normalises cross-provider billing under unified project tags to expose true unit economics and project COGS.',
+      'Runs autonomous cost optimisation for unattached EBS & idle IP cleanup and compute/RDS rightsizing.',
+      'Detects anomalies above a 40% jump using 7-day rolling baselines, enforces WTD/MTD budget fences at 80% pacing, and delivers automated persona statements for CEOs, TPMs, and PMs.'
+    ],
+    keyCapabilities: [
+      '1-Click Read-Only AWS Connector',
+      'AI Model & LLM Gateway Tracking',
+      'Third-Party API Burn Rate Alerts',
+      'Cross-Provider Cost Allocation',
+      'Unattached EBS & Idle IP Cleanup',
+      'Compute & RDS Rightsizing',
+      '7-Day Rolling Anomaly Detection',
+      'WTD & Monthly Budget Fences',
+      'Automated CEO, TPM & PM Reporting'
+    ],
+    status: 'Active',
+    featured: true,
+    isNew: true,
+    tags: ['Finance', 'FinOps', 'Multi-Cloud', 'AI'],
+    heroImageUrl: finopsBanner,
+    workflowSteps: [
+      '1-Click Read-Only Integration across AWS, LLM Gateways & APIs',
+      'Hourly Telemetry Ingestion & Multi-Currency Unit Normalisation',
+      'Cross-Provider Cost Allocation by Product & Project',
+      '7-Day Rolling Anomaly Detection & 80% Budget Fences',
+      'Autonomous Waste Cleanup & Compute/RDS Rightsizing',
+      'Automated Persona Reporting for CEOs, TPMs & Project Managers'
+    ],
+    workflowImageUrl: finopsWorkflow,
+    siteUrl: 'https://agents.snsihub.ai/finops',
   },
   {
     id: 'insurance-03',
