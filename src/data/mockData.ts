@@ -376,7 +376,7 @@ export const products: Product[] = [
       'Recommend next-best actions to optimize working capital'
     ],
     workflowImageUrl: wcWorkflow,
-    siteUrl: 'https://finance.snssquare.com/login',
+    siteUrl: 'http://wc-finance.snssquare.com/',
   },
   {
     id: 'finance-02',
