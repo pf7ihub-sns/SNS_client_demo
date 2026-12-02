@@ -7,7 +7,11 @@ export default defineConfig({
   server: {
     port: 5174,
     proxy: {
-      '/api': 'http://apishub.snssquare.com/'
+      '/api': {
+        target: 'https://apishub.snssquare.com',
+        changeOrigin: true,
+        cookieDomainRewrite: '',
+      }
     }
   }
 })
