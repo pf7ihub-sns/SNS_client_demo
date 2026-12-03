@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
+import type { KeyboardEvent } from 'react';
 import { useParams, Navigate, useLocation } from 'react-router-dom';
-import { PlayCircle, ExternalLink, CheckCircle2, FolderOpen, Presentation } from 'lucide-react';
+import { PlayCircle, ExternalLink, CheckCircle2, FolderOpen, Presentation, Shield, Cloud, BarChart3 } from 'lucide-react';
 import { products } from '../data/mockData';
 import { useAuth } from '../context/AuthContext';
 import RestrictedAccessModal from '../components/auth/RestrictedAccessModal';
@@ -13,6 +14,7 @@ export default function ProductDetailPage() {
   const product = products.find((p) => p.slug === productSlug);
   const [isWorkflowModalOpen, setIsWorkflowModalOpen] = useState(false);
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
+  const [activeDescriptionTab, setActiveDescriptionTab] = useState(0);
   
   const { isInternal } = useAuth();
   const [restrictedResource, setRestrictedResource] = useState<string | null>(null);
@@ -50,6 +52,19 @@ export default function ProductDetailPage() {
     }
   };
 
+  const handleDescriptionTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number, count: number) => {
+    let nextIndex: number;
+    if (event.key === 'ArrowRight') nextIndex = (index + 1) % count;
+    else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + count) % count;
+    else if (event.key === 'Home') nextIndex = 0;
+    else if (event.key === 'End') nextIndex = count - 1;
+    else return;
+
+    event.preventDefault();
+    setActiveDescriptionTab(nextIndex);
+    event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[nextIndex]?.focus();
+  };
+
   return (
     <div className="product-showcase-page">
       {/* 1. PRODUCT HEADER */}
@@ -66,8 +81,11 @@ export default function ProductDetailPage() {
                 <span>Watch Demo Video</span> {!isInternal && <span className="lock-indicator">🔒</span>}
               </button>
             )}
-            {product.siteUrl !== undefined && (
+            {(product.siteUrl || product.showSitePlaceholder) && (
               <button 
+                type="button"
+                disabled={!product.siteUrl}
+                title={!product.siteUrl ? 'Website link coming soon' : undefined}
                 onClick={(e) => {
                   if (!isInternal) {
                     e.preventDefault();
@@ -78,7 +96,7 @@ export default function ProductDetailPage() {
                 }} 
                 className="btn-primary-action"
               >
-                <span>Visit Website</span> <ExternalLink size={16} /> {!isInternal && <span className="lock-indicator">🔒</span>}
+                <span>Visit Website</span> <ExternalLink size={16} /> {!isInternal && product.siteUrl && <span className="lock-indicator">🔒</span>}
               </button>
             )}
             {product.resourcesUrl && (
@@ -92,19 +110,19 @@ export default function ProductDetailPage() {
                 <span>View Resources</span>
               </a>
             )}
-            {product.deckUrl !== undefined && (
+            {product.deckUrl && (
               <button
                 onClick={(e) => {
                   if (!isInternal) {
                     e.preventDefault();
-                    setRestrictedResource('Deck');
+                    setRestrictedResource(product.deckLabel || 'Deck');
                   } else if (product.deckUrl) {
                     window.open(product.deckUrl, '_blank', 'noopener,noreferrer');
                   }
                 }}
-                className="btn-secondary-action"
+                className={product.deckVariant === 'primary' ? 'btn-primary-action' : 'btn-secondary-action'}
               >
-                <Presentation size={16} /> <span>View Deck</span> {!isInternal && <span className="lock-indicator">🔒</span>}
+                <Presentation size={16} /> <span>{product.deckLabel || 'View Deck'}</span> {!isInternal && <span className="lock-indicator">🔒</span>}
               </button>
             )}
             {product.workflowSteps && product.workflowSteps.length > 0 && (
@@ -138,14 +156,35 @@ export default function ProductDetailPage() {
       <section className="showcase-capabilities">
         <div className="section-container">
           <h2 className="detail-section-title">Key Capabilities</h2>
-          <div className="capabilities-grid-compact">
-            {product.keyCapabilities.map((cap, idx) => (
-              <div key={idx} className="capability-card-compact">
-                <CheckCircle2 size={18} style={{ color: 'var(--color-brand-blue)', flexShrink: 0, marginTop: '2px' }} />
-                <h4 className="cap-title">{cap}</h4>
-              </div>
-            ))}
-          </div>
+          {product.capabilityGroups ? (
+            <div className="capability-groups">
+              {product.capabilityGroups.map((group) => {
+                const GroupIcon = group.title === 'SOC' ? Shield : group.title === 'Cloud Security' ? Cloud : BarChart3;
+                return (
+                  <div className="capability-group" key={group.title}>
+                    <h3 className="capability-group-title"><GroupIcon size={18} aria-hidden="true" />{group.title}</h3>
+                    <div className="capabilities-grid-compact">
+                      {group.capabilities.map((cap) => (
+                        <div key={cap} className="capability-card-compact">
+                          <CheckCircle2 size={18} className="capability-check" aria-hidden="true" />
+                          <h4 className="cap-title">{cap}</h4>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="capabilities-grid-compact">
+              {product.keyCapabilities.map((cap, idx) => (
+                <div key={idx} className="capability-card-compact">
+                  <CheckCircle2 size={18} className="capability-check" aria-hidden="true" />
+                  <h4 className="cap-title">{cap}</h4>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
@@ -157,11 +196,47 @@ export default function ProductDetailPage() {
             <p className="editorial-subtitle">Overview & Specifications</p>
           </div>
           <div className="editorial-text-col">
-            <ul className="description-bullet-list">
-              {product.descriptionPoints.map((point, idx) => (
-                <li key={idx} className="description-bullet-item">{point}</li>
-              ))}
-            </ul>
+            {product.descriptionGroups ? (
+              <>
+                <div className="description-tabs" role="tablist" aria-label="Description topics">
+                  {product.descriptionGroups.map((group, index) => (
+                    <button
+                      key={group.title}
+                      id={`description-tab-${product.slug}-${index}`}
+                      type="button"
+                      role="tab"
+                      aria-selected={activeDescriptionTab === index}
+                      aria-controls={`description-panel-${product.slug}`}
+                      tabIndex={activeDescriptionTab === index ? 0 : -1}
+                      className={`description-tab${activeDescriptionTab === index ? ' active' : ''}`}
+                      onClick={() => setActiveDescriptionTab(index)}
+                      onKeyDown={(event) => handleDescriptionTabKeyDown(event, index, product.descriptionGroups!.length)}
+                    >
+                      {group.title}
+                    </button>
+                  ))}
+                </div>
+                <div
+                  id={`description-panel-${product.slug}`}
+                  role="tabpanel"
+                  aria-labelledby={`description-tab-${product.slug}-${activeDescriptionTab}`}
+                  className="description-tab-panel"
+                  tabIndex={0}
+                >
+                  <ul className="description-bullet-list">
+                    {product.descriptionGroups[activeDescriptionTab].points.map((point) => (
+                      <li key={point} className="description-bullet-item">{point}</li>
+                    ))}
+                  </ul>
+                </div>
+              </>
+            ) : (
+              <ul className="description-bullet-list">
+                {product.descriptionPoints.map((point, idx) => (
+                  <li key={idx} className="description-bullet-item">{point}</li>
+                ))}
+              </ul>
+            )}
           </div>
         </div>
       </section>
