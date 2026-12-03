@@ -124,7 +124,7 @@ export const products: Product[] = [
       'Execute connector-based response'
     ],
     workflowImageUrl: '/images/workflow_soc.png',
-    siteUrl: 'https://secop.snssquare.com'
+    siteUrl: 'http://aisoc-infosec.snssquare.com'
   },
   {
     id: 'comp-06',
@@ -163,7 +163,7 @@ export const products: Product[] = [
       'Automate evidence tracking and remediation'
     ],
     workflowImageUrl: '/images/workflow_tisax.png',
-    siteUrl: 'https://comtisax.snssquare.com'
+    siteUrl: 'http://tisax-grc.snssquare.com'
   },
   {
     id: 'comp-07',
@@ -202,7 +202,7 @@ export const products: Product[] = [
       'Track competency and training completion'
     ],
     workflowImageUrl: '/images/workflow_training.png',
-    siteUrl: 'https://sectraining.snssquare.com'
+    siteUrl: 'http://training-grc.snssquare.com/'
   },
   {
     id: 'comp-08',
@@ -241,7 +241,7 @@ export const products: Product[] = [
       'Generate real-time dashboards and policies'
     ],
     workflowImageUrl: '/images/workflow_compliance.png',
-    siteUrl: 'https://comgrcmanagement.snssquare.com'
+    siteUrl: 'http://manage-grc.snssquare.com/'
   },
   {
     id: 'retail-01',
@@ -272,7 +272,7 @@ export const products: Product[] = [
     tags: ['Retail', 'Supply Chain', 'Inventory', 'AI'],
     heroImageUrl: '/images/supply_chain.jpg',
     demoUrl: 'https://drive.google.com/file/d/10-c79McvyqNEdR6RJxgPbaeaRE-PdotA/preview',
-    siteUrl: 'https://retail.snssquare.com/'
+    siteUrl: 'http://ims-supplychain.snssquare.com'
   },
   {
     id: 'retail-02',
@@ -490,7 +490,7 @@ export const products: Product[] = [
     isNew: true,
     tags: ['Insurance', 'Claims', 'Automation', 'AI'],
     heroImageUrl: autoRejectionBanner,
-    siteUrl: 'https://insurance.snssquare.com',
+    siteUrl: 'http://health-insurance.snssquare.com',
   },
   {
     id: 'insurance-01',
@@ -520,7 +520,7 @@ export const products: Product[] = [
     isNew: true,
     tags: ['Insurance', 'Claims', 'Validation', 'AI'],
     heroImageUrl: claimValidationBanner,
-    siteUrl: 'https://insurance.snssquare.com',
+    siteUrl: 'http://health-insurance.snssquare.com',
   },
   {
     id: 'insurance-02',
@@ -549,7 +549,7 @@ export const products: Product[] = [
     isNew: true,
     tags: ['Insurance', 'Claims', 'Routing', 'AI'],
     heroImageUrl: claimRoutingBanner,
-    siteUrl: 'https://insurance.snssquare.com',
+    siteUrl: 'http://health-insurance.snssquare.com',
   },
   {
     id: 'insurance-04',
@@ -576,7 +576,7 @@ export const products: Product[] = [
     isNew: true,
     tags: ['Insurance', 'Customer Support', 'Conversational AI'],
     heroImageUrl: customerSupportBanner,
-    siteUrl: 'https://insurance.snssquare.com',
+    siteUrl: 'http://health-insurance.snssquare.com',
   },
   {
     id: 'telecom-01',
@@ -618,7 +618,7 @@ export const products: Product[] = [
       'Calculate financial impact and classify root cause',
       'Provide AI-powered resolution guidance and preventive actions'
     ],
-    siteUrl: 'https://telecom.snssquare.com/'
+    siteUrl: 'http://billinganomaly-telecom.snssquare.com/'
   },
   {
     id: 'edtech-01',
