@@ -195,9 +195,7 @@ export const products: Product[] = [
     tags: ['SOC', 'Cloud Security', 'AI Management'],
     heroImageUrl: '/images/enterprise-security-operations.png',
     showSitePlaceholder: true,
-    deckUrl: 'https://drive.google.com/drive/folders/1UzBNoaLU7pzuVEOk5vMjejITXPIGaY0i?usp=sharing',
-    deckLabel: 'View Solution Decks',
-    deckVariant: 'primary'
+    deckUrl: 'https://drive.google.com/drive/folders/1UzBNoaLU7pzuVEOk5vMjejITXPIGaY0i?usp=sharing'
   },
   {
     id: 'comp-06',

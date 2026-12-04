@@ -32,6 +32,4 @@ export interface Product {
   workflowImageUrl?: string;
   resourcesUrl?: string;
   deckUrl?: string;
-  deckLabel?: string;
-  deckVariant?: 'primary' | 'secondary';
 }

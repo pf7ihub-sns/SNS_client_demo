@@ -1,10 +1,9 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import type { KeyboardEvent } from 'react';
 import { useParams, Navigate, useLocation } from 'react-router-dom';
-import { PlayCircle, ExternalLink, CheckCircle2, FolderOpen, Presentation, Shield, Cloud, BarChart3 } from 'lucide-react';
+import { PlayCircle, ExternalLink, CheckCircle2, FolderOpen, Shield, Cloud, BarChart3 } from 'lucide-react';
 import { products } from '../data/mockData';
 import { useAuth } from '../context/AuthContext';
-import RestrictedAccessModal from '../components/auth/RestrictedAccessModal';
 import DemoVideoModal from '../components/ui/DemoVideoModal';
 import WorkflowModal from '../components/ui/WorkflowModal';
 import './pages.css';
@@ -14,41 +13,37 @@ export default function ProductDetailPage() {
   const product = products.find((p) => p.slug === productSlug);
   const [isWorkflowModalOpen, setIsWorkflowModalOpen] = useState(false);
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
+  const handledDemoKey = useRef<string | null>(null);
   const [activeDescriptionTab, setActiveDescriptionTab] = useState(0);
   
-  const { isInternal } = useAuth();
-  const [restrictedResource, setRestrictedResource] = useState<string | null>(null);
+  const { canAction } = useAuth();
+  const can = (action: 'workflow' | 'website' | 'demo' | 'deck' | 'resources') => product ? canAction(product.id, action) : false;
   
   const location = useLocation();
 
   useEffect(() => {
-    if (location.state?.scrollTo === 'demo-video') {
-      if (isInternal) {
+    if (location.state?.scrollTo === 'demo-video' && handledDemoKey.current !== location.key) {
+      handledDemoKey.current = location.key;
+      if (can('demo')) {
         setIsVideoModalOpen(true);
       }
       window.history.replaceState({}, document.title);
     }
-  }, [location.state, isInternal]);
+  }, [location.state, product?.id, canAction]);
 
   if (!product) {
     return <Navigate to="/" replace />;
   }
 
   const handleWatchDemo = () => {
-    if (!isInternal) {
-      setRestrictedResource('Demo Video');
-      return;
-    }
-    if (product?.demoUrl) {
+    if (can('demo') && product?.demoUrl) {
       setIsVideoModalOpen(true);
     }
   };
 
   const handleViewWorkflow = () => {
-    if (isInternal) {
+    if (can('workflow')) {
       setIsWorkflowModalOpen(true);
-    } else {
-      setRestrictedResource('Detailed Workflow');
     }
   };
 
@@ -75,31 +70,28 @@ export default function ProductDetailPage() {
           <p className="showcase-short-desc">{product.shortDescription}</p>
           
           <div className="detail-actions-row">
-            {product.demoUrl !== undefined && (
+            {product.demoUrl !== undefined && can('demo') && (
               <button onClick={handleWatchDemo} className="btn-primary-action">
                 <PlayCircle size={18} />
-                <span>Watch Demo Video</span> {!isInternal && <span className="lock-indicator">🔒</span>}
+                <span>Watch Demo Video</span>
               </button>
             )}
-            {(product.siteUrl || product.showSitePlaceholder) && (
+            {(product.siteUrl || product.showSitePlaceholder) && can('website') && (
               <button 
                 type="button"
                 disabled={!product.siteUrl}
                 title={!product.siteUrl ? 'Website link coming soon' : undefined}
-                onClick={(e) => {
-                  if (!isInternal) {
-                    e.preventDefault();
-                    setRestrictedResource('Live Demo');
-                  } else if (product.siteUrl) {
+                onClick={() => {
+                  if (product.siteUrl) {
                     window.open(product.siteUrl, '_blank', 'noopener,noreferrer');
                   }
                 }} 
                 className="btn-primary-action"
               >
-                <span>Visit Website</span> <ExternalLink size={16} /> {!isInternal && product.siteUrl && <span className="lock-indicator">🔒</span>}
+                <span>Visit Website</span> <ExternalLink size={16} />
               </button>
             )}
-            {product.resourcesUrl && (
+            {product.resourcesUrl && can('resources') && (
               <a
                 href={product.resourcesUrl}
                 target="_blank"
@@ -110,27 +102,24 @@ export default function ProductDetailPage() {
                 <span>View Resources</span>
               </a>
             )}
-            {product.deckUrl && (
+            {product.deckUrl && can('deck') && (
               <button
-                onClick={(e) => {
-                  if (!isInternal) {
-                    e.preventDefault();
-                    setRestrictedResource(product.deckLabel || 'Deck');
-                  } else if (product.deckUrl) {
+                onClick={() => {
+                  if (product.deckUrl) {
                     window.open(product.deckUrl, '_blank', 'noopener,noreferrer');
                   }
                 }}
-                className={product.deckVariant === 'primary' ? 'btn-primary-action' : 'btn-secondary-action'}
+                className="btn-secondary-action"
               >
-                <Presentation size={16} /> <span>{product.deckLabel || 'View Deck'}</span> {!isInternal && <span className="lock-indicator">🔒</span>}
+                View Deck
               </button>
             )}
-            {product.workflowSteps && product.workflowSteps.length > 0 && (
+            {product.workflowSteps && product.workflowSteps.length > 0 && can('workflow') && (
               <button
                 className="btn-secondary-action" 
                 onClick={handleViewWorkflow}
               >
-                <span>View Workflow</span> {!isInternal && <span className="lock-indicator">🔒</span>}
+                <span>View Workflow</span>
               </button>
             )}
           </div>
@@ -257,13 +246,6 @@ export default function ProductDetailPage() {
         title={product.name} 
         videoUrl={product.demoUrl || ''} 
         provider={product.demoUrl?.includes('drive.google.com') ? 'google-drive' : 'native'} 
-      />
-      
-      {/* RESTRICTED ACCESS MODAL */}
-      <RestrictedAccessModal 
-        isOpen={!!restrictedResource} 
-        onClose={() => setRestrictedResource(null)} 
-        resourceName={restrictedResource || undefined}
       />
     </div>
   );

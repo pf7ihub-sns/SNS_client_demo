@@ -4,8 +4,10 @@ import { Search } from 'lucide-react';
 import { products, domains } from '../data/mockData';
 import ProductCard from '../components/ui/ProductCard';
 import './pages.css';
+import { useAuth } from '../context/AuthContext';
 
 export default function SearchResultsPage() {
+  const { canView } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
   const initialQuery = searchParams.get('q') || '';
   const [searchQuery, setSearchQuery] = useState(initialQuery);
@@ -29,6 +31,7 @@ export default function SearchResultsPage() {
 
   // Filter products based on URL query (Domain only)
   const filteredProducts = products.filter(product => {
+    if (!canView(product.id)) return false;
     if (!currentQuery) return true; // Show all if no query
     
     const query = currentQuery.toLowerCase();

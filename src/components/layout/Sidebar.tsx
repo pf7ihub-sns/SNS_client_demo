@@ -1,134 +1,48 @@
 import { Link, useLocation } from 'react-router-dom';
-import { LayoutDashboard, ShieldCheck, ChevronRight, Menu, Lock, Store, Landmark, ClipboardCheck, Phone, GraduationCap } from 'lucide-react';
+import { LayoutDashboard, ShieldCheck, ChevronRight, Menu, Lock, Store, Landmark, ClipboardCheck, Phone, GraduationCap, Users } from 'lucide-react';
 import { useState } from 'react';
+import { useAuth } from '../../context/AuthContext';
+
+const items = [
+  { id: 'compliance', name: 'Compliance', icon: ShieldCheck },
+  { id: 'security', name: 'Infosec', icon: Lock },
+  { id: 'retail', name: 'Retail', icon: Store },
+  { id: 'finance', name: 'Finance', icon: Landmark },
+  { id: 'insurance', name: 'Insurance', icon: ClipboardCheck },
+  { id: 'telecom', name: 'Telecom', icon: Phone },
+  { id: 'edtech', name: 'EdTech', icon: GraduationCap }
+];
 
 export default function Sidebar() {
   const location = useLocation();
   const [isMobileOpen, setIsMobileOpen] = useState(false);
-
-  const isActive = (path: string) => location.pathname.startsWith(path);
-
-  return (
-    <>
-      {/* Mobile Toggle */}
-      <button
-        className="mobile-sidebar-toggle"
-        onClick={() => setIsMobileOpen(!isMobileOpen)}
-      >
-        <Menu size={24} />
-      </button>
-
-      <aside className={`sidebar ${isMobileOpen ? 'mobile-open' : ''}`}>
-        <div className="sidebar-header">
-          <Link to="/" className="brand-logo" onClick={() => setIsMobileOpen(false)}>
-            <img src="/logo.png" alt="SNS Square Logo" className="site-logo" style={{ maxHeight: '40px', width: 'auto' }} />
-            <div className="brand-text">
-              <h2>SNS Square</h2>
-              <span>Solution Hub</span>
-            </div>
-          </Link>
+  const { canViewDomain, isAdmin } = useAuth();
+  const close = () => setIsMobileOpen(false);
+  return <>
+    <button className="mobile-sidebar-toggle" onClick={() => setIsMobileOpen(!isMobileOpen)} aria-label="Toggle navigation"><Menu size={24} /></button>
+    <aside className={`sidebar ${isMobileOpen ? 'mobile-open' : ''}`}>
+      <div className="sidebar-header"><Link to="/" className="brand-logo" onClick={close}>
+        <img src="/logo.png" alt="SNS Square Logo" className="site-logo" style={{ maxHeight: '40px', width: 'auto' }} />
+        <div className="brand-text"><h2>SNS Square</h2><span>Solution Hub</span></div>
+      </Link></div>
+      <nav className="sidebar-nav">
+        <div className="nav-section"><h3 className="nav-heading">Platform</h3>
+          <Link to="/" className={`nav-item ${location.pathname === '/' ? 'active' : ''}`} onClick={close}><LayoutDashboard size={20} /><span>Home</span></Link>
+          {isAdmin && <Link to="/admin/users" className={`nav-item ${location.pathname === '/admin/users' ? 'active' : ''}`} onClick={close}><Users size={20} /><span>Users & Permissions</span></Link>}
         </div>
-
-        <nav className="sidebar-nav">
-          <div className="nav-section">
-            <h3 className="nav-heading">Platform</h3>
-            <Link
-              to="/"
-              className={`nav-item ${location.pathname === '/' ? 'active' : ''}`}
-              onClick={() => setIsMobileOpen(false)}
-            >
-              <LayoutDashboard size={20} />
-              <span>Home</span>
-            </Link>
-          </div>
-
-          <div className="nav-section">
-            <h3 className="nav-heading">Solutions</h3>
-
-            <Link
-              to="/domain/compliance"
-              className={`nav-item ${isActive('/domain/compliance') ? 'active' : ''}`}
-              onClick={() => setIsMobileOpen(false)}
-            >
-              <ShieldCheck size={20} />
-              <span>Compliance</span>
-              {isActive('/domain/compliance') && <ChevronRight size={16} className="ml-auto" />}
-            </Link>
-
-            <Link
-              to="/domain/security"
-              className={`nav-item ${isActive('/domain/security') ? 'active' : ''}`}
-              onClick={() => setIsMobileOpen(false)}
-            >
-              <Lock size={20} />
-              <span>Infosec</span>
-              {isActive('/domain/security') && <ChevronRight size={16} className="ml-auto" />}
-            </Link>
-
-            <Link
-              to="/domain/retail"
-              className={`nav-item ${isActive('/domain/retail') ? 'active' : ''}`}
-              onClick={() => setIsMobileOpen(false)}
-            >
-              <Store size={20} />
-              <span>Retail</span>
-              {isActive('/domain/retail') && <ChevronRight size={16} className="ml-auto" />}
-            </Link>
-
-            <Link
-              to="/domain/finance"
-              className={`nav-item ${isActive('/domain/finance') ? 'active' : ''}`}
-              onClick={() => setIsMobileOpen(false)}
-            >
-              <Landmark size={20} />
-              <span>Finance</span>
-              {isActive('/domain/finance') && <ChevronRight size={16} className="ml-auto" />}
-            </Link>
-
-            <Link
-              to="/domain/insurance"
-              className={`nav-item ${isActive('/domain/insurance') ? 'active' : ''}`}
-              onClick={() => setIsMobileOpen(false)}
-            >
-              <ClipboardCheck size={20} />
-              <span>Insurance</span>
-              {isActive('/domain/insurance') && <ChevronRight size={16} className="ml-auto" />}
-            </Link>
-
-            <Link
-              to="/domain/telecom"
-              className={`nav-item ${isActive('/domain/telecom') ? 'active' : ''}`}
-              onClick={() => setIsMobileOpen(false)}
-            >
-              <Phone size={20} />
-              <span>Telecom</span>
-              {isActive('/domain/telecom') && <ChevronRight size={16} className="ml-auto" />}
-            </Link>
-
-            <Link
-              to="/domain/edtech"
-              className={`nav-item ${isActive('/domain/edtech') ? 'active' : ''}`}
-              onClick={() => setIsMobileOpen(false)}
-            >
-              <GraduationCap size={20} />
-              <span>EdTech</span>
-              {isActive('/domain/edtech') && <ChevronRight size={16} className="ml-auto" />}
-            </Link>
-          </div>
-        </nav>
-
-        <div className="sidebar-footer">
-          <div className="version-info">v1.0.0</div>
+        <div className="nav-section"><h3 className="nav-heading">Solutions</h3>
+          {items.filter(item => canViewDomain(item.id)).map(item => {
+            const path = `/domain/${item.id}`;
+            const active = location.pathname.startsWith(path);
+            const Icon = item.icon;
+            return <Link key={item.id} to={path} className={`nav-item ${active ? 'active' : ''}`} onClick={close}>
+              <Icon size={20} /><span>{item.name}</span>{active && <ChevronRight size={16} className="ml-auto" />}
+            </Link>;
+          })}
         </div>
-      </aside>
-
-      {/* Overlay for mobile */}
-      {isMobileOpen && (
-        <div
-          className="sidebar-overlay"
-          onClick={() => setIsMobileOpen(false)}
-        />
-      )}
-    </>
-  );
+      </nav>
+      <div className="sidebar-footer"><div className="version-info">v1.0.0</div></div>
+    </aside>
+    {isMobileOpen && <div className="sidebar-overlay" onClick={close} />}
+  </>;
 }

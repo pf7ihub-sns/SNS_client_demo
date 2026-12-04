@@ -2,8 +2,10 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Search, ArrowRight, ShieldCheck, Lock, Store, Landmark, ClipboardCheck, Phone, GraduationCap } from 'lucide-react';
 import './pages.css';
+import { useAuth } from '../context/AuthContext';
 
 export default function HomePage() {
+  const { canViewDomain } = useAuth();
   const [searchQuery, setSearchQuery] = useState('');
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -11,13 +13,13 @@ export default function HomePage() {
   };
 
   const query = searchQuery.toLowerCase().trim();
-  const showCompliance = !query || 'compliance'.includes(query);
-  const showInfosec = !query || 'infosec'.includes(query) || 'security'.includes(query);
-  const showRetail = !query || 'retail'.includes(query);
-  const showFinance = !query || 'finance'.includes(query);
-  const showInsurance = !query || 'insurance'.includes(query);
-  const showTelecom = !query || 'telecom'.includes(query);
-  const showEdTech = !query || 'edtech'.includes(query);
+  const showCompliance = canViewDomain('compliance') && (!query || 'compliance'.includes(query));
+  const showInfosec = canViewDomain('security') && (!query || 'infosec'.includes(query) || 'security'.includes(query));
+  const showRetail = canViewDomain('retail') && (!query || 'retail'.includes(query));
+  const showFinance = canViewDomain('finance') && (!query || 'finance'.includes(query));
+  const showInsurance = canViewDomain('insurance') && (!query || 'insurance'.includes(query));
+  const showTelecom = canViewDomain('telecom') && (!query || 'telecom'.includes(query));
+  const showEdTech = canViewDomain('edtech') && (!query || 'edtech'.includes(query));
 
   return (
     <div className="home-page">

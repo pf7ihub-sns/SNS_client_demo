@@ -21,6 +21,7 @@ import {
 } from "../data/okrionExperience";
 import "./pages.css";
 import "./OkrionPage.css";
+import { useAuth } from '../context/AuthContext';
 
 const capabilityIcons = [
   Target,
@@ -32,6 +33,8 @@ const capabilityIcons = [
 ];
 
 export default function OkrionPage() {
+  const { canAction } = useAuth();
+  const can = (action: 'demo' | 'website' | 'deck' | 'workflow') => canAction('edtech-01', action);
   const [selectedRole, setSelectedRole] = useState(0);
   const role = okrion.roles[selectedRole];
   const detail = roleDetails[role.id];
@@ -56,30 +59,30 @@ export default function OkrionPage() {
           </h2>
           <p className="showcase-short-desc">{okrion.description}</p>
           <div className="detail-actions-row">
-            <a
+            {can('demo') && <a
               href={okrion.demoUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-primary-action"
             >
               Try OKRion Demo <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
-            <a
+            </a>}
+            {can('website') && <a
               href={okrion.websiteUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-secondary-action"
             >
               Official Website <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
-            <a
+            </a>}
+            {can('deck') && <a
               href={okrion.deckUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-secondary-action"
             >
               View Deck
-            </a>
+            </a>}
           </div>
           <p className="okr-destination-note">
             Try the demo at <strong>okrion.snssquare.com</strong>. Visit{" "}
@@ -94,7 +97,7 @@ export default function OkrionPage() {
           />
         </div>
       </section>
-      <section
+      {can('workflow') && <section
         className="okr-section okr-workflow-section"
         aria-labelledby="okr-workflow-title"
       >
@@ -121,7 +124,7 @@ export default function OkrionPage() {
             </li>
           ))}
         </ol>
-      </section>
+      </section>}
       <section
         id="okr-overview"
         className="okr-overview okr-section"
@@ -293,7 +296,7 @@ export default function OkrionPage() {
           })}
         </div>
       </section>
-      <section
+      {can('workflow') && <section
         id="okr-ai"
         className="okr-ai-section okr-section"
         aria-labelledby="okr-ai-title"
@@ -335,7 +338,7 @@ export default function OkrionPage() {
             </p>
           </div>
         </div>
-      </section>
+      </section>}
       <section className="okr-closing" aria-labelledby="okr-closing-title">
         <p className="okr-eyebrow">See the bigger picture</p>
         <h2 id="okr-closing-title">A clearer way to move forward.</h2>
@@ -344,22 +347,22 @@ export default function OkrionPage() {
           website to learn more about its features and academic workflows.
         </p>
         <div className="detail-actions-row okr-closing-actions">
-          <a
+          {can('demo') && <a
             href={okrion.demoUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-primary-action"
           >
             Try OKRion Demo <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
-          <a
+          </a>}
+          {can('website') && <a
             href={okrion.websiteUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-secondary-action"
           >
             Official Website <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
+          </a>}
         </div>
         <a href="#okr-title" className="okr-back-top">
           Back to overview <ArrowRight size={14} aria-hidden="true" />
