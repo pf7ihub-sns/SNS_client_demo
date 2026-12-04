@@ -141,7 +141,7 @@ export const products: Product[] = [
         points: [
           'Centralizes continuous monitoring of security events, alerts, endpoints, networks, applications, and cloud environments.',
           'Detects suspicious activity, anomalies, and indicators of compromise using AI, behavioral analysis, event correlation, and threat intelligence.',
-          'Investigates SIEM, EDR, firewall, identity, email, vulnerability, and cloud signals; prioritizes alerts by severity, risk, assets, business impact, and confidence.',
+          'Investigates SIEM, EDR, firewall, identity, vulnerability and cloud signals; prioritizes alerts by severity, risk, assets, business impact, and confidence.',
           'Adds threat, asset, user, attack, and historical context; provides investigation steps and summaries, containment and remediation recommendations, escalation workflows, and compliance-ready reports.'
         ]
       },
