@@ -17,7 +17,9 @@ export interface Product {
   shortDescription: string;
   useCase: string;
   descriptionPoints: string[];
+  descriptionGroups?: { title: string; points: string[] }[];
   keyCapabilities: string[];
+  capabilityGroups?: { title: string; capabilities: string[] }[];
   status: 'Active' | 'Beta' | 'Coming Soon';
   featured: boolean;
   isNew: boolean;
@@ -25,6 +27,7 @@ export interface Product {
   heroImageUrl?: string;
   demoUrl?: string;
   siteUrl?: string;
+  showSitePlaceholder?: boolean;
   workflowSteps?: string[];
   workflowImageUrl?: string;
   resourcesUrl?: string;

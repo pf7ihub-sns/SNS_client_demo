@@ -5,10 +5,12 @@ import { domains, products } from '../data/mockData';
 import ProductCard from '../components/ui/ProductCard';
 import FilterBar from '../components/ui/FilterBar';
 import './pages.css';
+import { useAuth } from '../context/AuthContext';
 
 const FILTERS = ['All', 'Featured', 'New', 'Active', 'Beta'];
 
 export default function DomainCatalogPage() {
+  const { canView } = useAuth();
   const { domainId } = useParams<{ domainId: string }>();
   const [activeFilter, setActiveFilter] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
@@ -20,7 +22,7 @@ export default function DomainCatalogPage() {
   }
 
   // Get products for this domain
-  const domainProducts = products.filter(p => p.domainId === domain.id);
+  const domainProducts = products.filter(p => p.domainId === domain.id && canView(p.id));
 
   // Filter and search logic
   const filteredProducts = domainProducts.filter(product => {

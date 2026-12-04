@@ -27,6 +27,8 @@ The app is at [http://localhost:5174](http://localhost:5174). Vite proxies `/api
 
 For a deployed frontend, set `VITE_API_BASE_URL` to the public API origin before `npm run build`.
 
+Accounts are created by the configured admin. After login, the admin can open **Users & Permissions** in the sidebar to create members, reset their passwords, and set visibility and action permissions for each solution. Members see every solution by default; workflow, website, demo, deck, and resource buttons require explicit grants. The frontend checks permissions on page load and guards direct product URLs.
+
 ## Sharing your local app (ngrok)
 
 Use this to show the app running on your machine to someone else (for example a review with the TPM). One ngrok tunnel serves both the frontend and the API: the frontend runs on its own port and proxies `/api` to your local backend, so everything is same-origin.

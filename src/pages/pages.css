@@ -532,7 +532,7 @@
 /* Detail Action Buttons */
 .detail-actions-row {
   display: flex;
-  gap: var(--spacing-3);
+  gap: var(--spacing-4);
   flex-wrap: wrap;
   align-items: center;
 }
@@ -559,6 +559,15 @@
   transform: translateY(-1px);
   box-shadow: 0 4px 10px rgba(6, 78, 227, 0.25);
   color: #ffffff;
+}
+
+.btn-primary-action:disabled,
+.btn-primary-action:disabled:hover {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  background-color: var(--color-brand-blue);
 }
 
 .btn-secondary-action {
@@ -618,6 +627,41 @@
   font-size: 0.85rem;
   color: var(--color-tertiary-text);
   font-weight: 500;
+}
+
+.description-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2);
+  margin-bottom: var(--spacing-6);
+}
+
+.description-tab {
+  padding: var(--spacing-2) var(--spacing-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-secondary-text);
+  background-color: var(--color-bg-surface);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.description-tab:hover {
+  border-color: var(--color-brand-blue);
+  color: var(--color-brand-blue);
+}
+
+.description-tab.active {
+  border-color: var(--color-brand-blue);
+  background-color: var(--color-brand-blue);
+  color: var(--color-text-on-primary);
+}
+
+.description-tab:focus-visible,
+.description-tab-panel:focus-visible {
+  outline: 2px solid var(--color-brand-blue);
+  outline-offset: 3px;
 }
 
 .description-bullet-list {
@@ -755,6 +799,31 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--spacing-4);
   width: 100%;
+}
+
+.capability-groups {
+  display: grid;
+  gap: var(--spacing-8);
+}
+
+.capability-group-title {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  margin: 0 0 var(--spacing-4);
+  color: var(--color-dark-text);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.capability-group-title svg,
+.capability-check {
+  color: var(--color-brand-blue);
+  flex-shrink: 0;
+}
+
+.capability-check {
+  margin-top: 2px;
 }
 
 @media (max-width: 960px) {

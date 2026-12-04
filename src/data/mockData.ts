@@ -42,7 +42,7 @@ export const domains: Domain[] = [
     description: 'Enterprise-grade Security Solutions to protect your critical assets.',
     iconName: 'Lock',
     featured: true,
-    products: ['comp-05'],
+    products: ['comp-05', 'security-02'],
   },
   {
     id: 'retail',
@@ -125,6 +125,77 @@ export const products: Product[] = [
     ],
     workflowImageUrl: '/images/workflow_soc.png',
     siteUrl: 'http://aisoc-infosec.snssquare.com'
+  },
+  {
+    id: 'security-02',
+    name: 'Enterprise Security & Operations',
+    slug: 'enterprise-security-operations',
+    domainId: 'security',
+    category: 'Security & Operations',
+    shortDescription: 'AI-driven security and operations platform for SOC threat investigation, cloud security management, AI provider cost monitoring, and application risk management.',
+    useCase: 'AI-driven security and operations platform for SOC threat investigation, cloud security management, AI provider cost monitoring, and application risk management.',
+    descriptionPoints: [],
+    descriptionGroups: [
+      {
+        title: 'SOC',
+        points: [
+          'Centralizes continuous monitoring of security events, alerts, endpoints, networks, applications, and cloud environments.',
+          'Detects suspicious activity, anomalies, and indicators of compromise using AI, behavioral analysis, event correlation, and threat intelligence.',
+          'Investigates SIEM, EDR, firewall, identity, email, vulnerability, and cloud signals; prioritizes alerts by severity, risk, assets, business impact, and confidence.',
+          'Adds threat, asset, user, attack, and historical context; provides investigation steps and summaries, containment and remediation recommendations, escalation workflows, and compliance-ready reports.'
+        ]
+      },
+      {
+        title: 'Cloud Security',
+        points: [
+          'Audits 52 AWS services and prioritizes findings using business context, threat intelligence, and MITRE ATT&CK.',
+          'Connects findings into attack paths and supports remediation through AI-generated fixes, SOC playbooks, Jira tickets, and live re-scans.',
+          'Assigns dynamic P1–P4 risk levels and provides ready-to-run AWS CLI and Terraform guidance for the highest-priority findings.'
+        ]
+      },
+      {
+        title: 'AI Management',
+        points: [
+          'Monitors AI provider usage, including tokens, models, API keys, and costs, in one dashboard.',
+          'Applies configurable limits to each API key and automatically sends an email alert when a limit is exceeded.',
+          'Maps AI applications to MIT AI risks with evidence, adds reviewer-confirmed risks to the Risk Register, and suggests MIT mitigations for each risk.'
+        ]
+      }
+    ],
+    keyCapabilities: [],
+    capabilityGroups: [
+      {
+        title: 'SOC',
+        capabilities: [
+          'Real-time threat monitoring and detection',
+          'AI-driven alert correlation and investigation',
+          'Risk-based prioritization and guided response'
+        ]
+      },
+      {
+        title: 'Cloud Security',
+        capabilities: [
+          'Multi-region AWS security posture auditing',
+          'Threat intelligence and attack-path prioritization',
+          'AI-guided remediation'
+        ]
+      },
+      {
+        title: 'AI Management',
+        capabilities: [
+          'AI Provider Usage, Cost Monitoring, and Alerts',
+          'Evidence-Based AI Risk Assessment',
+          'MIT-Aligned Risk Mitigation'
+        ]
+      }
+    ],
+    status: 'Coming Soon',
+    featured: false,
+    isNew: true,
+    tags: ['SOC', 'Cloud Security', 'AI Management'],
+    heroImageUrl: '/images/enterprise-security-operations.png',
+    showSitePlaceholder: true,
+    deckUrl: 'https://drive.google.com/drive/folders/1UzBNoaLU7pzuVEOk5vMjejITXPIGaY0i?usp=sharing'
   },
   {
     id: 'comp-06',

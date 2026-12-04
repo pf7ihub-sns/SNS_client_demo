@@ -6,6 +6,7 @@ import { MODS, J, LAYERS, FW, ROLES, deckUrl, esc } from '../data/dragonSuite';
 import type { DsMsg } from '../data/dragonSuite';
 import { HeroFlow } from './DragonHeroFlow';
 import './DragonSuitePage.css';
+import { useAuth } from '../context/AuthContext';
 
 /* =========================================================
    Helpers
@@ -804,6 +805,7 @@ function DemoModal({ open, onClose }: { open: boolean; onClose: () => void }) {
    Page
    ========================================================= */
 export default function DragonSuitePage() {
+  const { canAction } = useAuth();
   const rootRef = useRef<HTMLDivElement>(null);
   const tipRef = useRef<HTMLDivElement>(null);
   const [reduce] = useState(prefersReducedMotion);
@@ -949,9 +951,9 @@ export default function DragonSuitePage() {
             <h1 id="hero-h">Don’t write a resume. <em>Prove it.</em></h1>
             <p className="lead">Dragon Suite is an agentic AI talent platform for companies and HR teams, placement officers and colleges, and the students and job seekers they work with. It takes talent from first practice question to verified hire, and acts at every step along the way.</p>
             <div className="hero-cta">
-              <a className="btn btn-light" href="https://ds.1000dragons.ai" target="_blank" rel="noopener noreferrer">Try Dragon Suite<Icon n="arrow-up-right" /></a>
-              <a className="btn btn-ghost" href="https://www.1000dragons.ai/" target="_blank" rel="noopener noreferrer">Visit Website<Icon n="arrow-right" /></a>
-              <a className="btn btn-ghost" href={deckUrl} target="_blank" rel="noopener noreferrer">View Deck<Icon n="arrow-up-right" /></a>
+              {canAction('edtech-02', 'demo') && <a className="btn btn-light" href="https://ds.1000dragons.ai" target="_blank" rel="noopener noreferrer">Try Dragon Suite<Icon n="arrow-up-right" /></a>}
+              {canAction('edtech-02', 'website') && <a className="btn btn-ghost" href="https://www.1000dragons.ai/" target="_blank" rel="noopener noreferrer">Visit Website<Icon n="arrow-right" /></a>}
+              {canAction('edtech-02', 'deck') && <a className="btn btn-ghost" href={deckUrl} target="_blank" rel="noopener noreferrer">View Deck<Icon n="arrow-up-right" /></a>}
             </div>
           </div>
 
@@ -1019,7 +1021,7 @@ export default function DragonSuitePage() {
       {/* =====================================================
            4. ECOSYSTEM
            ===================================================== */}
-      <EcosystemSection reduce={reduce} />
+      {canAction('edtech-02', 'workflow') && <EcosystemSection reduce={reduce} />}
 
       {/* =====================================================
            5. AGENTIC AI
