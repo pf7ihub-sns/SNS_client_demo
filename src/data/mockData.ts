@@ -42,7 +42,7 @@ export const domains: Domain[] = [
     description: 'Enterprise-grade Security Solutions to protect your critical assets.',
     iconName: 'Lock',
     featured: true,
-    products: ['comp-05', 'security-02'],
+    products: [/* 'comp-05', */ 'security-02'],
   },
   {
     id: 'retail',
@@ -87,6 +87,7 @@ export const domains: Domain[] = [
 ];
 
 export const products: Product[] = [
+  /* AI SOC is hidden for both admins and members. Keep its data here for later use.
   {
     id: 'comp-05',
     name: 'AI SOC – SOC Intelligence',
@@ -126,6 +127,7 @@ export const products: Product[] = [
     workflowImageUrl: '/images/workflow_soc.png',
     siteUrl: 'http://aisoc-infosec.snssquare.com'
   },
+  */
   {
     id: 'security-02',
     name: 'Enterprise Security & Operations',
