@@ -22,7 +22,7 @@ const permissionColumns: { key: PermissionKey; label: string }[] = [
   { key: 'visible', label: 'Visible' },
   ...actionLabels.map(action => ({ key: action.key, label: columnLabels[action.key] }))
 ];
-const categoryOrder = ['security', 'compliance', 'retail', 'finance', 'insurance', 'telecom', 'edtech'];
+const categoryOrder = ['security', 'compliance', 'retail', 'supply-chain', 'finance', 'insurance', 'telecom', 'edtech'];
 const categories = categoryOrder.flatMap(id => {
   const domain = domains.find(item => item.id === id);
   return domain && products.some(product => product.domainId === id)
