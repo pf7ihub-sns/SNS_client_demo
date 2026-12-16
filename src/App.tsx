@@ -64,6 +64,7 @@ export default function App() {
               <Route path="/search" element={<SearchResultsPage />} />
               <Route path="/domain/:domainId" element={<DomainGuard><DomainCatalogPage /></DomainGuard>} />
               <Route path="/product/:productSlug" element={<ProductRoute />} />
+              <Route path="/products/okrion" element={<OkrionPage />} />
               <Route path="/admin/users" element={<AdminGuard><AdminUsersPage /></AdminGuard>} />
               {/* Catch all redirect to home */}
               <Route path="*" element={<Navigate to="/" replace />} />
